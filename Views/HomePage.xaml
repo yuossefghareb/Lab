@@ -1,0 +1,32 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab.Views.HomePage"
+             Title="Choose Company">
+
+    <CollectionView x:Name="CompaniesCollection" 
+                SelectionMode="Single" 
+                SelectionChanged="OnSelectionChanged">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Frame Margin="10,5" Padding="10">
+                    <HorizontalStackLayout Spacing="15">
+                        <Border StrokeShape="RoundRectangle 30" 
+                HeightRequest="60" 
+                WidthRequest="60" 
+                HorizontalOptions="Start"
+                StrokeThickness="0">
+                            <Image Source="{Binding Image}" 
+               Aspect="AspectFill" 
+               HeightRequest="60" 
+               WidthRequest="60" /> 
+                        </Border>
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                            <Label Text="{Binding SubTitle} " TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Frame>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>

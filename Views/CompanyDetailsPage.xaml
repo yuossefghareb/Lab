@@ -1,0 +1,29 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab.Views.CompanyDetailsPage"
+             x:Name="DetailsPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15" HorizontalOptions="Center">
+            <Label Text="{Binding SelectedCompany.Name}" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+
+            <Border StrokeShape="RoundRectangle 60" HeightRequest="120" WidthRequest="120" HorizontalOptions="Center">
+                <Image Source="{Binding SelectedCompany.Image}" Aspect="AspectFill" />
+            </Border>
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                <Label Text="★" TextColor="Gold" FontSize="20" />
+                <Label Text="★" TextColor="Gold" FontSize="20" />
+                <Label Text="★" TextColor="Gold" FontSize="20" />
+                <Label Text="★" TextColor="Gold" FontSize="20" />
+                <Label Text="☆" TextColor="Gray" FontSize="20" />
+            </HorizontalStackLayout>
+
+            <Label Text="{Binding SelectedCompany.Description}" HorizontalTextAlignment="Center" TextColor="DimGray" />
+
+            <Button Text="Next" Clicked="OnNextClicked"
+                    BackgroundColor="#2196F3" TextColor="White"
+                    Margin="0,20,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
